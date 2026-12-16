@@ -1,0 +1,13 @@
+HABIT QUEST v1.1
+
+Novedades:
+- Agenda horaria completa de 00:00 a 23:00 en Inicio > Tu día.
+- La misma agenda aparece en Calendario > Agenda del día seleccionado.
+- Puedes tocar una hora para abrir el formulario con ese horario.
+- Al elegir categoría aparecen actividades predeterminadas.
+- Al elegir una actividad se rellenan nombre, XP, duración y detalles sugeridos.
+- Tomar agua propone repetición diaria e intervalo de 30 minutos, modificables.
+
+Uso: extrae el ZIP y abre index.html. Para instalar como PWA, aloja los archivos en HTTPS o usa localhost.
+
+Limitaciones: los datos se guardan localmente; no hay sincronización. La interpretación de texto es básica. Las notificaciones automáticas en segundo plano aún no están implementadas; el intervalo se guarda, pero todavía no dispara avisos reales.

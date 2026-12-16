@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171827">
+<meta name="description" content="Habit Quest: agenda, recordatorios y progreso personal.">
+<link rel="manifest" href="manifest.json">
+<title>Habit Quest</title>
+<style>
+:root{--bg:#11121d;--panel:#1b1d2d;--panel2:#23263a;--line:#343750;--text:#f4f4fb;--muted:#a7abc3;--gold:#f2bd55;--green:#67d6a0;--blue:#7eaeff;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#252544 0,#11121d 42%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--gold);color:#241b0c;font-weight:750}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#492b37;color:#ffdce3}
+.app{max-width:1100px;margin:auto;padding:22px 16px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#f5c65e,#b77a32);display:grid;place-items:center;color:#21170b;font-size:23px;font-weight:900}.brand h1{font-size:22px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.levelpill{border:1px solid #66532f;background:#30291e;color:#ffdc91;border-radius:99px;padding:8px 12px;font-weight:800}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 15px}.nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);color:var(--muted)}.nav button.active{background:var(--gold);color:#241b0c;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1.35fr .9fr;gap:16px}.panel{background:linear-gradient(160deg,#202237,#191b2a);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px #0002}.panel h2,.panel h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.bigxp{font-size:34px;font-weight:900;color:var(--gold);letter-spacing:-1px}.progress{height:10px;background:#35384f;border-radius:99px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#e9a93f,#ffe08a);border-radius:99px}.statrow{display:flex;justify-content:space-between;gap:10px;align-items:center}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#25283d;border:1px solid var(--line);padding:12px;border-radius:14px}.stat b{display:block;font-size:21px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 10px}.item{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #343750}.item:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--gold);flex:none}.itemmain{flex:1;min-width:0}.itemtitle{font-weight:800}.itemmeta{font-size:12px;color:var(--muted);margin-top:3px}.xp{color:var(--gold);font-weight:850;white-space:nowrap}.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;background:#343750;color:#d9dcf4;margin:3px 4px 0 0}.tag.mission{background:#304a3f;color:#a8f0c9}.tag.reminder{background:#283d5a;color:#b9d6ff}.tag.event{background:#493c61;color:#e0c8ff}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+form{display:grid;gap:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;background:#121421;border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--text);min-width:0}.field textarea{min-height:76px;resize:vertical}.wide{grid-column:1/-1}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.activitylist{max-height:560px;overflow:auto}.notice{background:#2b2a20;border:1px solid #66532f;color:#ffe1a3;border-radius:13px;padding:12px;font-size:13px}
+.dayhead{font-weight:850;margin:14px 0 4px;color:#ffe0a0}.calendarhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.calendarhead h2{margin:0}.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}.daycell{min-height:68px;background:#171928;border:1px solid var(--line);border-radius:10px;padding:7px;color:var(--text);text-align:left}.daycell.selected{outline:2px solid var(--gold)}.daycell.today{border-color:#8d7442}.daycell .num{font-weight:800}.daycell .marks{font-size:10px;color:var(--gold);margin-top:6px}.weekday{font-size:11px;color:var(--muted);text-align:center}.rank{color:var(--gold);font-weight:850}.timeline{display:grid;gap:0}.hourrow{display:grid;grid-template-columns:58px 1fr;min-height:58px;border-top:1px solid #343750}.hourlabel{font-size:12px;color:var(--muted);padding:9px 6px 0 0;text-align:right}.hourcontent{padding:5px 0 5px 10px;min-width:0;border-left:1px solid #454963}.hourcontent button.slotadd{width:100%;text-align:left;background:transparent;border:1px dashed #454963;color:#747b9b;padding:8px 10px;font-size:12px;font-weight:500}.hourcontent .item{padding:6px 0;border:0}.hourcontent .item .itemmeta{font-size:11px}.presetnote{font-size:11px;color:var(--muted);margin-top:3px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f2bd55;color:#241b0c;padding:11px 16px;border-radius:99px;font-weight:800;box-shadow:0 8px 30px #0007;z-index:5;display:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}.app{padding:15px 12px 90px}.panel{padding:15px}.formgrid{grid-template-columns:1fr 1fr}.daycell{min-height:58px;padding:5px}.daycell .marks{font-size:9px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.brand h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>Habit Quest</h1><p>Tu agenda. Tus misiones. Tu progreso.</p></div></div><div class="levelpill" id="levelPill">Nivel 1</div></header>
+<nav class="nav" id="nav">
+<button class="active" data-tab="home">Inicio</button><button data-tab="calendar">Calendario</button><button data-tab="activities">Actividades</button><button data-tab="planner">Planificador</button><button data-tab="progress">Progreso</button>
+</nav>
+<main>
+<section id="home" class="tab">
+<div class="grid">
+<div class="panel">
+<div class="statrow"><div><div class="small">TU PROGRESO</div><div class="bigxp" id="totalXP">0 XP</div></div><div class="rank" id="rankHome">NOVATO</div></div>
+<div class="statrow small"><span id="levelText">Nivel 1</span><span id="nextXP">0 / 100 XP</span></div><div class="progress"><span id="xpBar" style="width:0%"></span></div>
+<div class="cards"><div class="stat"><b id="todayCount">0</b><span class="small">Para hoy</span></div><div class="stat"><b id="doneCount">0</b><span class="small">Completadas</span></div><div class="stat"><b id="earnedToday">0</b><span class="small">XP de hoy</span></div></div>
+</div>
+<div class="panel"><h2>⚡ Añadir rápido</h2><p class="small">Escribe algo como: “Estudiar inglés mañana a las 17:00 durante 30 minutos”.</p><div class="field"><textarea id="quickText" placeholder="¿Qué necesitas hacer o recordar?"></textarea></div><div class="actions" style="margin-top:9px"><button id="interpretBtn">Entender actividad</button><button class="secondary" id="openCreate">Crear manualmente</button></div><div id="interpretResult" class="small" style="margin-top:10px"></div></div>
+</div>
+<div class="sectionhead"><h2>Tu día</h2><span class="small" id="todayLabel"></span></div><div class="panel"><div id="todayList"></div><div class="timeline" id="todayTimeline"></div></div>
+</section>
+<section id="calendar" class="tab hidden">
+<div class="panel"><div class="calendarhead"><button class="secondary" id="prevMonth">‹</button><h2 id="monthTitle"></h2><button class="secondary" id="nextMonth">›</button></div><div class="daygrid" id="calendarGrid"></div></div>
+<div class="sectionhead"><h2 id="selectedDateTitle">Agenda</h2><button id="addOnDate">+ Añadir</button></div><div class="panel"><div id="dateList"></div><div class="timeline" id="dateTimeline"></div></div>
+</section>
+<section id="activities" class="tab hidden">
+<div class="sectionhead"><h2>Mis actividades</h2><button id="newActivity">+ Crear</button></div>
+<div class="panel"><div class="formgrid"><div class="field"><label>Buscar</label><input id="searchActivities" placeholder="Buscar actividad..."></div><div class="field"><label>Mostrar</label><select id="filterType"><option value="all">Todo</option><option value="mission">Misiones</option><option value="reminder">Recordatorios</option><option value="event">Eventos</option></select></div></div><div class="activitylist" id="allActivities" style="margin-top:12px"></div></div>
+</section>
+<section id="planner" class="tab hidden">
+<div class="panel"><h2>✨ Planificador inteligente</h2><p class="muted">Busca espacios libres en tu agenda y sugiere dónde colocar actividades pendientes. Solo conoce los horarios que registraste aquí.</p><div class="field"><label>Duración de la actividad pendiente</label><select id="slotDuration"><option value="15">15 minutos</option><option value="30" selected>30 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option><option value="90">1 hora y media</option><option value="120">2 horas</option></select></div><div class="field" style="margin-top:10px"><label>Buscar espacio durante</label><select id="slotDays"><option value="1">Hoy</option><option value="7" selected>Los próximos 7 días</option><option value="14">Los próximos 14 días</option></select></div><button id="findSlots" style="margin-top:12px">Buscar espacios libres</button><div id="slotResults" style="margin-top:15px"></div></div>
+</section>
+<section id="progress" class="tab hidden">
+<div class="grid"><div class="panel"><h2>🏆 Thunderlord System</h2><div class="bigxp" id="progressXP">0 XP</div><div class="rank" id="rankProgress">NOVATO</div><p id="progressLevel">Nivel 1</p><div class="progress"><span id="progressBar" style="width:0%"></span></div><p class="small" id="progressNeeded"></p></div><div class="panel"><h2>Rangos</h2><div id="rankList"></div></div></div>
+<div class="panel" style="margin-top:16px"><h2>Historial reciente</h2><div id="history"></div></div>
+</section>
+</main>
+</div>
+
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#0009;z-index:4;overflow:auto;padding:18px">
+<div class="panel" style="max-width:650px;margin:25px auto">
+<div class="statrow"><h2 id="formTitle">Nueva actividad</h2><button class="secondary" id="closeModal">✕</button></div>
+<form id="activityForm">
+<input type="hidden" id="editId">
+<div class="formgrid">
+<div class="field wide"><label>Nombre</label><input id="title" required placeholder="Ej. Hacer tarea escolar"></div>
+<div class="field"><label>Tipo</label><select id="kind"><option value="mission">Misión (da XP)</option><option value="reminder">Recordatorio (sin XP)</option><option value="event">Evento (sin XP)</option></select></div>
+<div class="field"><label>Categoría</label><select id="category"><option>Salud y bienestar</option><option>Limpieza y organización</option><option>Estudios y aprendizaje</option><option>Creatividad y proyectos</option><option>Desarrollo personal</option><option>Responsabilidades</option><option>Ocio y entretenimiento</option><option>Personalizada</option></select></div>
+<div class="field wide"><label>Actividad predeterminada</label><select id="preset"><option value="">Elegir actividad o escribir una propia</option></select><div class="presetnote">Al elegir una actividad se completarán automáticamente su XP, duración y detalles sugeridos. Puedes modificarlos.</div></div>
+<div class="field"><label>Fecha de inicio</label><input id="date" type="date" required></div>
+<div class="field"><label>Hora de inicio</label><input id="start" type="time" value="17:00"></div>
+<div class="field"><label>Hora de finalización</label><input id="end" type="time" value="17:30"></div>
+<div class="field"><label>Repetición</label><select id="repeat"><option value="once">Una sola vez</option><option value="daily">Todos los días</option><option value="flexible">Flexible semanal</option><option value="weekly">Días específicos</option><option value="monthly">Mensual</option></select></div>
+<div class="field" id="weekdaysField"><label>Días de la semana</label><input id="weekdays" placeholder="Ej. lun, mié, vie"></div>
+<div class="field" id="xpField"><label>XP por completar</label><input id="xp" type="number" min="0" max="10000" value="20"></div>
+<div class="field"><label>Recordatorio anticipado</label><select id="alert"><option value="0">A la hora programada</option><option value="5">5 minutos antes</option><option value="10">10 minutos antes</option><option value="15">15 minutos antes</option><option value="30">30 minutos antes</option><option value="60">1 hora antes</option></select></div>
+<div class="field"><label>Repetir aviso cada (minutos)</label><input id="interval" type="number" min="0" placeholder="Ej. 30 (opcional)"></div>
+<div class="field wide"><label>Detalles, lista o nota personal</label><textarea id="details" placeholder="Ej. Llevar botella de agua. Comprar leche, pan y arroz..."></textarea></div>
+</div>
+<div class="notice">Las misiones dan XP al marcarlas como completadas. Los recordatorios y eventos nunca dan XP. La repetición crea próximas apariciones; no multiplica la XP por sí sola.</div>
+<div class="actions"><button type="submit">Guardar</button><button type="button" class="secondary" id="cancelForm">Cancelar</button></div>
+</form>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const storeKey='habitquest_v1_data';
+let data=JSON.parse(localStorage.getItem(storeKey)||'{"items":[],"history":[],"xp":0}');
+let currentMonth=new Date();let selectedDate=today();
+const days=['dom','lun','mar','mié','jue','vie','sáb'];
+const rankDefs=[['Novato',1,10],['Aprendiz',11,24],['Experimentado',25,35],['Veterano',36,49],['Experto',50,65],['Élite',66,74],['Maestro',75,99],['Leyenda',100,Infinity]];
+function save(){localStorage.setItem(storeKey,JSON.stringify(data))}
+function needForLevel(level){return 100+50*(level-1)}
+function totalForLevel(level){let n=level-1;return n*100+50*n*(n-1)/2}
+function getLevel(xp){let l=1;while(xp>=totalForLevel(l+1))l++;return l}
+function rankFor(l){return rankDefs.find(r=>l>=r[1]&&l<=r[2])?.[0]||'Novato'}
+function fmtDate(s){if(!s)return '';let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-PY',{day:'numeric',month:'short'})}
+function parseTime(t){if(!t)return 0;let [h,m]=t.split(':').map(Number);return h*60+m}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function occurrences(item,from,to){
+ let out=[];let start=new Date(from+'T00:00:00'),end=new Date(to+'T23:59:59');
+ let base=new Date((item.date||today())+'T00:00:00');
+ for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+  let ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  let diff=Math.floor((d-base)/86400000),match=false;
+  if(item.repeat==='once')match=ds===item.date;
+  else if(item.repeat==='daily')match=diff>=0;
+  else if(item.repeat==='flexible')match=diff>=0 && d.getDay()!==0;
+  else if(item.repeat==='weekly'){let wanted=(item.weekdays||[]);match=diff>=0&&wanted.includes(d.getDay())}
+  else if(item.repeat==='monthly')match=diff>=0&&d.getDate()===base.getDate();
+  if(match)out.push(ds);
+ }
+ return out;
+}
+function completed(item,date){return data.history.some(h=>h.id===item.id&&h.date===date)}
+function itemForDate(date){return data.items.filter(i=>occurrences(i,date,date).length&&(!i.endDate||date<=i.endDate))}
+function renderItem(i,date){
+ let done=completed(i,date),type=i.kind==='mission'?'Misión':i.kind==='reminder'?'Recordatorio':'Evento';
+ return `<div class="item"><div class="dot" style="background:${i.kind==='mission'?'var(--green)':i.kind==='reminder'?'var(--blue)':'#c59aff'}"></div><div class="itemmain"><div class="itemtitle">${escapeHtml(i.title)} ${done?'<span class="tag">Completado</span>':''}</div><div class="itemmeta">${escapeHtml(i.start||'Sin hora')}${i.end?'–'+escapeHtml(i.end):''} · ${type} · ${escapeHtml(i.category||'')}</div>${i.details?`<div class="itemmeta">${escapeHtml(i.details)}</div>`:''}</div>${i.kind==='mission'?`<span class="xp">+${i.xp} XP</span>`:'<span class="tag">'+(i.kind==='event'?'Evento':'Sin XP')+'</span>'}<div class="actions">${!done&&i.kind==='mission'?`<button data-done="${i.id}" data-date="${date}" style="padding:7px 9px">✓</button>`:''}<button class="secondary" data-edit="${i.id}" style="padding:7px 9px">✎</button></div></div>`;
+}
+function render(){
+ let level=getLevel(data.xp),base=totalForLevel(level),need=needForLevel(level),pct=Math.min(100,(data.xp-base)/need*100);
+ $('levelPill').textContent='Nivel '+level;$('totalXP').textContent=data.xp.toLocaleString('es-PY')+' XP';$('rankHome').textContent=rankFor(level).toUpperCase();$('levelText').textContent='Nivel '+level;$('nextXP').textContent=`${(data.xp-base).toLocaleString('es-PY')} / ${need} XP`;$('xpBar').style.width=pct+'%';
+ let todays=itemForDate(today()),doneToday=data.history.filter(h=>h.date===today()),earned=doneToday.reduce((a,h)=>a+h.xp,0);
+ $('todayCount').textContent=todays.length;$('doneCount').textContent=doneToday.length;$('earnedToday').textContent=earned;$('todayLabel').textContent=new Date().toLocaleDateString('es-PY',{weekday:'long',day:'numeric',month:'long'});
+ $('todayList').innerHTML='<div class="small" style="margin-bottom:8px">Agenda de 00:00 a 23:00 · Selecciona una hora para añadir algo.</div>';renderTimeline(today(),'todayTimeline');
+ renderCalendar();renderActivities();renderProgress();renderDateList();
+}
+function renderCalendar(){
+ let y=currentMonth.getFullYear(),m=currentMonth.getMonth();$('monthTitle').textContent=new Date(y,m,1).toLocaleDateString('es-PY',{month:'long',year:'numeric'});
+ let first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate();let html=['D','L','M','X','J','V','S'].map(x=>`<div class="weekday">${x}</div>`).join('');
+ for(let n=0;n<first;n++)html+='<div></div>';
+ for(let d=1;d<=count;d++){let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,num=itemForDate(ds).length;html+=`<button class="daycell ${ds===selectedDate?'selected':''} ${ds===today()?'today':''}" data-day="${ds}"><div class="num">${d}</div><div class="marks">${num?`● ${num}`:''}</div></button>`}
+ $('calendarGrid').innerHTML=html;
+}
+function renderDateList(){let list=itemForDate(selectedDate).sort((a,b)=>parseTime(a.start)-parseTime(b.start));$('selectedDateTitle').textContent='Agenda · '+fmtDate(selectedDate);$('dateList').innerHTML=list.length?list.map(i=>renderItem(i,selectedDate)).join(''):'<div class="empty">No hay elementos programados para este día.</div>'}
+function renderActivities(){
+ let q=$('searchActivities').value.toLowerCase(),f=$('filterType').value;
+ let items=data.items.filter(i=>(f==='all'||i.kind===f)&&i.title.toLowerCase().includes(q)).sort((a,b)=>a.date.localeCompare(b.date));
+ $('allActivities').innerHTML=items.length?items.map(i=>`<div class="item"><div class="itemmain"><div class="itemtitle">${escapeHtml(i.title)}</div><div class="itemmeta">${fmtDate(i.date)} · ${escapeHtml(i.repeat)} · ${i.kind==='mission'?i.xp+' XP':'Sin XP'}</div></div><button class="secondary" data-edit="${i.id}">Editar</button><button class="danger" data-delete="${i.id}">×</button></div>`).join(''):'<div class="empty">Todavía no has creado actividades.</div>';
+}
+function renderProgress(){
+ let l=getLevel(data.xp),base=totalForLevel(l),need=needForLevel(l),pct=(data.xp-base)/need*100;
+ $('progressXP').textContent=data.xp.toLocaleString('es-PY')+' XP';$('rankProgress').textContent=rankFor(l).toUpperCase();$('progressLevel').textContent='Nivel '+l;$('progressBar').style.width=pct+'%';$('progressNeeded').textContent=`${Math.floor(data.xp-base)} / ${need} XP para el nivel ${l+1}`;
+ $('rankList').innerHTML=rankDefs.map(r=>`<div class="item"><div class="itemmain"><b>${r[0]}</b><div class="itemmeta">Niveles ${r[1]}–${r[2]===Infinity?'∞':r[2]}</div></div>${l>=r[1]&&l<=r[2]?'<span class="tag mission">Actual</span>':''}</div>`).join('');
+ let hist=[...data.history].reverse().slice(0,12);$('history').innerHTML=hist.length?hist.map(h=>`<div class="item"><div class="itemmain"><b>${escapeHtml(h.title)}</b><div class="itemmeta">${fmtDate(h.date)}</div></div><span class="xp">+${h.xp} XP</span></div>`).join(''):'<div class="empty">Tus actividades completadas aparecerán aquí.</div>';
+}
+function showTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+
+const presets={
+"Salud y bienestar":[["Tomar agua",5,5,"Beber un vaso de agua."],["Cepillarse los dientes",5,5,"Rutina de higiene dental."],["Tender la cama",5,10,"Dejar la cama ordenada."],["Estirarse",5,5,"Hacer estiramientos suaves."],["Caminar 15 minutos",10,15,"Dar un paseo."],["Caminar 30 minutos",20,30,"Dar un paseo."],["Hacer ejercicio 30 minutos",25,30,"Actividad física adaptada a tu capacidad."],["Hacer ejercicio 60 minutos",40,60,"Actividad física adaptada a tu capacidad."],["Practicar un deporte",30,60,"Practicar un deporte por diversión."]],
+"Limpieza y organización":[["Ordenar el escritorio",5,10,"Dejar el espacio de trabajo ordenado."],["Limpiar una parte del cuarto",15,20,"Elegir una zona concreta."],["Limpiar toda la habitación",30,30,"Ordenar y limpiar la habitación."],["Barrer",15,15,"Barrer el área indicada."],["Lavar los platos",15,20,"Lavar y guardar los platos."],["Ordenar un armario",30,30,"Organizar una sección del armario."]],
+"Estudios y aprendizaje":[["Estudiar 15 minutos",10,15,"Repasar un tema."],["Estudiar 30 minutos",20,30,"Estudiar sin distracciones."],["Estudiar 60 minutos",40,60,"Estudiar y hacer pausas si hacen falta."],["Hacer tarea escolar",40,60,"Completar la tarea asignada."],["Prepararse para un examen",50,60,"Repasar los contenidos del examen."],["Practicar matemáticas",20,30,"Resolver ejercicios de práctica."],["Practicar inglés",20,30,"Practicar vocabulario, lectura o conversación."]],
+"Creatividad y proyectos":[["Dibujar 30 minutos",25,30,"Trabajar en un dibujo."],["Dibujar 60 minutos",40,60,"Trabajar en un dibujo."],["Crear un personaje",35,45,"Diseñar un personaje."],["Escribir un guion 60 minutos",50,60,"Avanzar en el guion."],["Trabajar en un proyecto 2 horas",80,120,"Avanzar en un proyecto personal."],["Programar 60 minutos",45,60,"Trabajar en un proyecto de programación."],["Hacer animación 60 minutos",45,60,"Avanzar en una animación."]],
+"Desarrollo personal":[["Leer 15 minutos",10,15,"Leer un libro o texto."],["Meditar",10,10,"Tomar un momento de calma."],["Rezar",10,10,"Momento personal de oración."],["Escribir un diario",10,10,"Escribir una breve entrada."]],
+"Responsabilidades":[["Preparar la mochila",5,10,"Revisar lo necesario para el día siguiente."],["Preparar la ropa",5,5,"Dejar preparada la ropa."],["Ayudar en casa",25,30,"Ayudar con una tarea acordada."],["Hacer las compras",20,30,"Añade la lista de compras en detalles."]],
+"Ocio y entretenimiento":[["Jugar fútbol",30,60,"Jugar por diversión."],["Jugar ajedrez",15,30,"Practicar ajedrez."],["Salir a pasear",15,30,"Dar un paseo."]]};
+function updatePresetOptions(){let cat=$('category').value,opts=presets[cat]||[];$('preset').innerHTML='<option value="">Elegir actividad o escribir una propia</option>'+opts.map((p,i)=>`<option value="${i}">${escapeHtml(p[0])}</option>`).join('');}
+function applyPreset(){let cat=$('category').value,idx=$('preset').value,p=(presets[cat]||[])[Number(idx)];if(!p)return;$('title').value=p[0];$('xp').value=p[1];$('kind').value='mission';$('details').value=p[3];let mins=parseTime($('start').value||'17:00')+p[2];$('end').value=`${String(Math.floor(mins/60)%24).padStart(2,'0')}:${String(mins%60).padStart(2,'0')}`;if(p[0]==='Tomar agua'){$('interval').value=30;$('repeat').value='daily';}toggleXP();}
+function renderTimeline(date,target){let list=itemForDate(date),html='';for(let h=0;h<24;h++){let hh=String(h).padStart(2,'0'),items=list.filter(i=>i.start&&Number(i.start.slice(0,2))===h).sort((a,b)=>parseTime(a.start)-parseTime(b.start));html+=`<div class="hourrow"><div class="hourlabel">${hh}:00</div><div class="hourcontent">${items.map(i=>renderItem(i,date)).join('')}<button class="slotadd" data-hour="${date}|${hh}:00">＋ Añadir en este horario</button></div></div>`;}$(target).innerHTML=html;}
+
+function openForm(item=null,forDate=null){
+ $('activityForm').reset();$('editId').value=item?.id||'';$('formTitle').textContent=item?'Editar actividad':'Nueva actividad';
+ $('title').value=item?.title||'';$('kind').value=item?.kind||'mission';$('category').value=item?.category||'Salud y bienestar';updatePresetOptions();$('preset').value='';$('date').value=item?.date||forDate||today();$('start').value=item?.start||'17:00';$('end').value=item?.end||'17:30';$('repeat').value=item?.repeat||'once';$('weekdays').value=(item?.weekdays||[]).map(n=>days[n]).join(', ');$('xp').value=item?.xp??20;$('alert').value=item?.alert??0;$('interval').value=item?.interval||'';$('details').value=item?.details||'';toggleXP();$('modal').classList.remove('hidden');
+}
+function toggleXP(){$('xpField').classList.toggle('hidden',$('kind').value!=='mission');$('weekdaysField').classList.toggle('hidden',$('repeat').value!=='weekly')}
+function parseNatural(text){
+ let s=text.toLowerCase(),date=today(),d=new Date();
+ if(s.includes('mañana')){d.setDate(d.getDate()+1);date=d.toISOString().slice(0,10)}
+ else if(s.includes('pasado mañana')){d.setDate(d.getDate()+2);date=d.toISOString().slice(0,10)}
+ let time=(s.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/)||[]);let start=time.length?`${String(time[1]).padStart(2,'0')}:${time[2]}`:'17:00';
+ let mins=(s.match(/(\d+)\s*(minutos|minuto|min)\b/)||[]);let duration=mins?Number(mins[1]):30;let endM=parseTime(start)+duration;let end=`${String(Math.floor(endM/60)%24).padStart(2,'0')}:${String(endM%60).padStart(2,'0')}`;
+ let kind=/comprar|recordar|cumpleaños|llevar|recoger|pagar/.test(s)?'reminder':'mission';
+ let category=/estudi|tarea|matem|ingl[eé]s|escuela/.test(s)?'Estudios y aprendizaje':/dibuj|anim|guion|program|serie|proyecto/.test(s)?'Creatividad y proyectos':/limpi|orden|barrer|platos/.test(s)?'Limpieza y organización':/agua|ejercicio|caminar|dormir|dientes/.test(s)?'Salud y bienestar':'Personalizada';
+ let title=text.replace(/\b(mañana|pasado mañana|hoy)\b/ig,'').replace(/\ba las?\s+\d{1,2}[:.]\d{2}\b/ig,'').replace(/\bdurante\s+\d+\s*(minutos|minuto|min)\b/ig,'').trim();
+ return {title:title.charAt(0).toUpperCase()+title.slice(1),date,start,end,kind,category,xp:kind==='mission'?20:0,repeat:'once',details:'',alert:0,interval:''};
+}
+function saveForm(e){
+ e.preventDefault();let id=$('editId').value||String(Date.now()),kind=$('kind').value;
+ let weekdays=$('weekdays').value.toLowerCase().split(/[,\s]+/).map(x=>days.indexOf(x.slice(0,3))).filter(x=>x>=0);
+ let item={id,title:$('title').value.trim(),kind,category:$('category').value,date:$('date').value,start:$('start').value,end:$('end').value,repeat:$('repeat').value,weekdays,xp:kind==='mission'?Math.max(0,Number($('xp').value)||0):0,alert:Number($('alert').value),interval:Number($('interval').value)||0,details:$('details').value.trim()};
+ let idx=data.items.findIndex(x=>x.id===id);if(idx>=0)data.items[idx]=item;else data.items.push(item);
+ save();$('modal').classList.add('hidden');render();toast('Actividad guardada');}
+function complete(id,date){let i=data.items.find(x=>x.id===id);if(!i||completed(i,date))return;let gain=i.kind==='mission'?i.xp:0;data.history.push({id,title:i.title,date,xp:gain});data.xp+=gain;save();render();toast(gain?`¡Misión completada! +${gain} XP`:'Recordatorio marcado como completado');}
+function findSlots(){
+ let duration=Number($('slotDuration').value),daysAhead=Number($('slotDays').value),found=[],base=new Date();base.setHours(0,0,0,0);
+ for(let n=0;n<daysAhead;n++){let d=new Date(base);d.setDate(d.getDate()+n);let ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;let busy=itemForDate(ds).map(i=>[parseTime(i.start),parseTime(i.end)]).filter(x=>x[1]>x[0]).sort((a,b)=>a[0]-b[0]);let from=8*60,to=21*60;
+  for(let t=from;t+duration<=to;t+=15){if(busy.every(b=>t+duration<=b[0]||t>=b[1])){found.push({date:ds,start:`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`,end:`${String(Math.floor((t+duration)/60)).padStart(2,'0')}:${String((t+duration)%60).padStart(2,'0')}`});break}}
+ }
+ $('slotResults').innerHTML=found.length?'<h3>Espacios sugeridos</h3>'+found.map(f=>`<div class="item"><div class="itemmain"><b>${fmtDate(f.date)}</b><div class="itemmeta">${f.start}–${f.end}</div></div><button data-slot="${f.date}|${f.start}|${f.end}">Usar horario</button></div>`).join(''):'<div class="empty">No encontramos espacios libres en el horario de 08:00 a 21:00.</div>';
+}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab)showTab(b.dataset.tab);
+ if(b.dataset.done)complete(b.dataset.done,b.dataset.date);
+ if(b.dataset.edit){let i=data.items.find(x=>x.id===b.dataset.edit);if(i)openForm(i)}
+ if(b.dataset.delete){data.items=data.items.filter(x=>x.id!==b.dataset.delete);save();render();toast('Actividad eliminada')}
+ if(b.dataset.day){selectedDate=b.dataset.day;renderCalendar();renderDateList()}
+ if(b.dataset.slot){let [date,start,end]=b.dataset.slot.split('|');openForm(null,date);$('start').value=start;$('end').value=end;}
+ if(b.dataset.hour){let [date,start]=b.dataset.hour.split('|');openForm(null,date);$('start').value=start;let em=parseTime(start)+30;$('end').value=`${String(Math.floor(em/60)%24).padStart(2,'0')}:${String(em%60).padStart(2,'0')}`;}
+});
+$('newActivity').onclick=()=>openForm();$('openCreate').onclick=()=>{showTab('activities');openForm()};$('addOnDate').onclick=()=>openForm(null,selectedDate);
+$('closeModal').onclick=$('cancelForm').onclick=()=>$('modal').classList.add('hidden');
+$('kind').onchange=toggleXP;$('repeat').onchange=toggleXP;$('category').onchange=updatePresetOptions;$('preset').onchange=applyPreset;$('start').onchange=()=>{if($('preset').value!=='')applyPreset()};$('activityForm').onsubmit=saveForm;
+$('searchActivities').oninput=renderActivities;$('filterType').onchange=renderActivities;
+$('prevMonth').onclick=()=>{currentMonth.setMonth(currentMonth.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{currentMonth.setMonth(currentMonth.getMonth()+1);renderCalendar()};
+$('findSlots').onclick=findSlots;
+$('interpretBtn').onclick=()=>{let t=$('quickText').value.trim();if(!t){toast('Escribe primero qué necesitas hacer');return}let p=parseNatural(t);$('interpretResult').innerHTML=`Entendí: <b>${escapeHtml(p.title)}</b><br>${fmtDate(p.date)} · ${p.start}–${p.end} · ${p.kind==='mission'?'Misión':'Recordatorio'} · ${p.category}<br><button id="acceptParsed" style="margin-top:8px">Revisar y guardar</button>`;$('acceptParsed').onclick=()=>{openForm(p);$('title').value=p.title;$('date').value=p.date;$('start').value=p.start;$('end').value=p.end;$('kind').value=p.kind;$('category').value=p.category;$('xp').value=p.xp;toggleXP()}}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)showTab(b.dataset.tab)});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('Notification' in window && Notification.permission==='default'){} 
+render();
+</script>
+</body></html>

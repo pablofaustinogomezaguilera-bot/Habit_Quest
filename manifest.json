@@ -1,0 +1,11 @@
+{
+  "name": "Habit Quest",
+  "short_name": "Habit Quest",
+  "description": "Agenda, recordatorios y progreso personal",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11121d",
+  "theme_color": "#171827",
+  "orientation": "portrait",
+  "icons": []
+}
